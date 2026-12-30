@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Neura — AI Robots for a Smarter Future</title>
+  <style>
+    :root {
+      --background: #f4f5f7;
+      --surface: #ffffff;
+      --text: #20232b;
+      --muted: #737985;
+      --accent: #6658e8;
+      --accent-light: #eeecff;
+      --border: #e6e8ed;
+      --radius: 22px;
+      --shadow: 0 16px 48px rgba(32, 35, 43, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(244, 245, 247, 0.88);
+      border-bottom: 1px solid rgba(230, 232, 237, 0.8);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      background: #5749d4;
+      box-shadow: 0 12px 24px rgba(102, 88, 232, 0.25);
+    }
+
+    .button.secondary {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .button.secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+      box-shadow: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 56px;
+      min-height: 650px;
+      padding-block: 72px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 7px 12px;
+      border: 1px solid #e1defe;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #56bb84;
+      box-shadow: 0 0 0 4px rgba(86, 187, 132, 0.14);
+    }
+
+    h1 {
+      max-width: 650px;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.075em;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-stack span {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      margin-left: -7px;
+      place-items: center;
+      border: 2px solid var(--background);
+      border-radius: 50%;
+      background: #ddd9ff;
+      font-size: 0.7rem;
+    }
+
+    .avatar-stack span:first-child {
+      margin-left: 0;
+      background: #ffe2cc;
+    }
+
+    .avatar-stack span:last-child {
+      background: #d3efdf;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 430px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #e8e9ef;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(147, 133, 255, 0.18), transparent 42%),
+        linear-gradient(145deg, #fff, #eeeff5);
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(102, 88, 232, 0.14);
+      border-radius: 50%;
+    }
+
+    .hero-art::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .hero-art::after {
+      width: 390px;
+      height: 390px;
+    }
+
+    .robot {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 210px;
+      height: 250px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 48% 48% 38% 38%;
+      background: linear-gradient(145deg, #fff, #e8e8f4);
+      box-shadow: 0 28px 60px rgba(54, 48, 113, 0.16), inset 0 3px 12px #fff;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .robot-head {
+      position: relative;
+      width: 152px;
+      height: 130px;
+      border: 1px solid #e1e2eb;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #fff, #f1f0fa);
+      box-shadow: 0 12px 22px rgba(35, 37, 58, 0.08);
+    }
+
+    .robot-head::before,
+    .robot-head::after {
+      position: absolute;
+      top: 49px;
+      width: 15px;
+      height: 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(102, 88, 232, 0.4);
+      content: "";
+    }
+
+    .robot-head::before {
+      left: 36px;
+    }
+
+    .robot-head::after {
+      right: 36px;
+    }
+
+    .robot-smile {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 29px;
+      height: 12px;
+      border-bottom: 3px solid #b6b2dc;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+
+    .robot-ear {
+      position: absolute;
+      top: 50px;
+      width: 15px;
+      height: 32px;
+      border-radius: 10px;
+      background: #d8d5fa;
+    }
+
+    .robot-ear.left {
+      left: -10px;
+    }
+
+    .robot-ear.right {
+      right: -10px;
+    }
+
+    .orbit-chip {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 15px;
+      border: 1px solid rgba(230, 232, 237, 0.9);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 30px rgba(32, 35, 43, 0.08);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .orbit-chip.one {
+      top: 22%;
+      left: 7%;
+    }
+
+    .orbit-chip.two {
+      right: 6%;
+      bottom: 22%;
+    }
+
+    .chip-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .section {
+      padding-block: 88px;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.06em;
+    }
+
+    .section-heading p {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: #d5d0ff;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 22px;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 54px;
+      padding: 44px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: var(--surface);
+    }
+
+    .showcase h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.06em;
+    }
+
+    .showcase p {
+      margin-top: 16px;
+      color: var(--muted);
+    }
+
+    .showcase .button {
+      margin-top: 24px;
+    }
+
+    .showcase-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .showcase-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #fafbfc;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .showcase-row:hover {
+      transform: translateX(5px);
+      background: #f5f3ff;
+    }
+
+    .showcase-row .feature-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+    }
+
+    .showcase-row strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .showcase-row small {
+      color: var(--muted);
+    }
+
+    .contact {
+      padding-block: 88px 100px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 48px;
+      border-radius: 30px;
+      background: #252438;
+      color: #fff;
+    }
+
+    .contact-box h2 {
+      max-width: 600px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.06em;
+    }
+
+    .contact-box p {
+      margin-top: 12px;
+      color: #c4c2d2;
+    }
+
+    .contact-box .button {
+      flex: 0 0 auto;
+      background: #fff;
+      color: #252438;
+    }
+
+    .contact-box .button:hover {
+      background: #eeecff;
+      box-shadow: 0 12px 24px rgba(255, 255, 255, 0.12);
+    }
+
+    footer {
+      padding-block: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        min-height: auto;
+      }
+
+      .hero-art {
+        min-height: 380px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .showcase {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav > .button {
+        min-height: 42px;
+        padding-inline: 14px;
+        font-size: 0.86rem;
+      }
+
+      .hero {
+        padding-block: 54px;
+      }
+
+      .hero-art {
+        min-height: 320px;
+      }
+
+      .robot {
+        transform: scale(0.82);
+      }
+
+      .orbit-chip {
+        padding: 9px 10px;
+        font-size: 0.72rem;
+      }
+
+      .orbit-chip.one {
+        left: 3%;
+      }
+
+      .orbit-chip.two {
+        right: 3%;
+      }
+
+      .section {
+        padding-block: 64px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase {
+        padding: 26px 20px;
+      }
+
+      .contact {
+        padding-block: 64px;
+      }
+
+      .contact-box {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px 24px;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Neura home">
+        <span class="brand-mark">✦</span>
+        Neura
+      </a>
+      <div class="nav-links">
+        <a href="#features">What makes us different</a>
+        <a href="#technology">Technology</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="button" href="#contact">Talk to our team <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="reveal">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Meet a more helpful kind of robot</div>
+        <h1>AI that moves with <span>your world.</span></h1>
+        <p class="hero-copy">
+          Meet intelligent robots designed to understand, adapt, and lend a hand.
+          Practical AI, friendly by design, made to make everyday work feel easier.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#features">Discover what’s possible <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#technology">Explore the technology</a>
+        </div>
+        <div class="hero-note">
+          <div class="avatar-stack" aria-hidden="true"><span>✦</span><span>●</span><span>✧</span></div>
+          <span>Thoughtful technology. Designed around people.</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Illustration of a friendly AI robot">
+        <div class="orbit-chip one"><span class="chip-icon">◎</span> Learns as it goes</div>
+        <div class="orbit-chip two"><span class="chip-icon">✦</span> Made to collaborate</div>
+        <div class="robot" aria-hidden="true">
+          <span class="robot-ear left"></span>
+          <span class="robot-ear right"></span>
+          <div class="robot-head"><span class="robot-smile"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="features">
+      <div class="section-heading reveal">
+        <div class="eyebrow">A little more intelligent</div>
+        <h2>More than automation.<br>It’s a better way to work.</h2>
+        <p>AI robotics combines useful intelligence with real-world action, helping people focus on what matters most.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon">◉</div>
+          <h3>Understands its surroundings</h3>
+          <p>Computer vision helps robots recognize objects, spaces, and changing situations around them.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">⌁</div>
+          <h3>Adapts to new tasks</h3>
+          <p>Machine learning helps systems improve from experience and adjust to different workflows.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">✧</div>
+          <h3>Works alongside people</h3>
+          <p>Natural interactions make it easier for people and robots to coordinate and collaborate.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">↗</div>
+          <h3>Handles repetitive work</h3>
+          <p>Automate routine tasks with consistency, giving people more time for creative problem-solving.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">⌖</div>
+          <h3>Moves with precision</h3>
+          <p>Intelligent sensing and control help robots navigate tasks accurately and respond in real time.</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">♡</div>
+          <h3>Designed with care</h3>
+          <p>Thoughtful design puts safety, reliability, and human needs at the center of the experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="technology">
+      <div class="showcase reveal">
+        <div>
+          <div class="eyebrow">Intelligence in action</div>
+          <h2>Curious by nature.<br>Useful by design.</h2>
+          <p>
+            From recognizing a new object to choosing a route around an obstacle,
+            AI gives robots the ability to sense, learn, and respond—not just repeat.
+          </p>
+          <a class="button" href="#contact">Ask us how it works <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="showcase-panel">
+          <div class="showcase-row">
+            <div class="feature-icon">◉</div>
+            <div><strong>Perceive</strong><small>Gather information from sensors and cameras</small></div>
+          </div>
+          <div class="showcase-row">
+            <div class="feature-icon">✧</div>
+            <div><strong>Understand</strong><small>Use AI to interpret what is happening</small></div>
+          </div>
+          <div class="showcase-row">
+            <div class="feature-icon">↗</div>
+            <div><strong>Respond</strong><small>Take a useful action in the real world</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact container" id="contact">
+      <div class="contact-box reveal">
+        <div>
+          <h2>Have a question or an idea?</h2>
+          <p>Let’s talk about how AI robotics could work for you.</p>
+        </div>
+        <a class="button" href="tel:037714666915">Call 037714666915 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content container">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span>Neura</a>
+      <span>© <span id="year"></span> Neura. A smarter future, built together.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+  </script>
+</body>
+</html>
